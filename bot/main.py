@@ -1,3 +1,7 @@
+"""
+Main Discord bot command handler
+"""
+
 import os
 from dotenv import load_dotenv
 
@@ -15,6 +19,7 @@ bot: Bot = Bot(command_prefix="/", intents=Intents.default())
 
 @bot.event
 async def on_ready():
+    """Wait for Bot to be ready"""
     await bot.tree.sync()
     print(f"Logged in as {bot.user}")
 
@@ -58,7 +63,7 @@ async def hello_world(interaction: Interaction):
         - `None`
     """
 
-    await interaction.response.send_message(f"Hello World")
+    await interaction.response.send_message("Hello World")
 
 
 @bot.tree.command(name="clip")
@@ -67,15 +72,19 @@ async def hello_world(interaction: Interaction):
     , clip_type="The Type of Clip"
     , description="Descrpiption of the clip <optional>"
 )
-async def clip(interaction: Interaction, url: str, clip_type: ClipType, description: str | None = None):
+async def clip(
+    interaction: Interaction
+    , url: str
+    , clip_type: ClipType
+    , description: str | None = None):
     """
     Saves a clip and echoes its details back to the user.
 
     ## Parameters:
         - interaction   | `<type=discord.Interaction>`  | required=`True`
-        - url           | `<type=str>`                  | required=`True`  | The URL of the clip
-        - clip_type     | `<type=ClipType>`             | required=`True`  | The category/type of the clip
-        - description   | `<type=str | None>`           | required=`False` | Optional description of the clip; defaults to `"None Provided"`
+        - url           | `<type=str>`                  | required=`True`
+        - clip_type     | `<type=ClipType>`             | required=`True`
+        - description   | `<type=str | None>`           | required=`False`
 
     ### Returns
         - `None`

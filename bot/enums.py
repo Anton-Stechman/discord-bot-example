@@ -1,6 +1,11 @@
+"""
+Enum Classes for discord bot, allows users to Select from a dropdown
+"""
+
 from enum import Enum
 
 class ClipType(Enum):
-    highlight = "Highlight"
-    fail = "Fail"
-    wowsers = "Wowsers!"
+    """Clip types for users to hiighlight clips"""
+    HIGHLIGHT = "Highlight"
+    FAIL = "Fail"
+    WOWSERS = "Wowsers!"
