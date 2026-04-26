@@ -1,0 +1,11 @@
+{
+    "python": {
+        "version": "3.13"
+        , "packages": [
+            "discord"
+            , "pylint"
+            , "pytest"
+            , "dotenv"
+        ]
+    }
+}
