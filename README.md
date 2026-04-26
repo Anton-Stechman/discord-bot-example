@@ -12,6 +12,26 @@ Simple Discord bot example
 - [Railroad account (linked to selected repo branch)](https://railway.app)
 - Target Discord Server
 
+# Deployment Architecture
+
+![Deployment Diagram](docs/deployment-diagram.png)
+
+| Step | What happens |
+|------|-------------|
+| `git push` | Your code is pushed to the GitHub repository |
+| Auto-deploy | Railway detects the push and redeploys the bot service automatically |
+| Env Vars | `DISCORD_TOKEN` is injected into the Railway service at runtime (never committed to git) |
+| `bot.run()` | The bot process connects to the Discord Gateway via WebSocket |
+| Commands | Users run slash commands on your server; the bot responds |
+
+## Useful Docs
+
+- **Discord** — [Creating a Bot & getting a token](https://discord.com/developers/docs/quick-start/getting-started)
+- **Discord** — [Inviting your bot to a server](https://discord.com/developers/docs/topics/oauth2#bot-authorization-flow)
+- **GitHub** — [Creating a new repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories)
+- **Railway** — [Deploying from a GitHub repo](https://docs.railway.com/guides/github-autodeploy)
+- **Railway** — [Setting environment variables](https://docs.railway.com/guides/variables)
+
 # Setup
 To setup the dev environment, navigate to the repos root folder in the terminal i.e., `cd c:\users\<name>\git\discord-bot-example` then in the terminal run:
 ```powershell
@@ -23,6 +43,14 @@ To setup the dev environment, navigate to the repos root folder in the terminal 
 - crete and/or activate a virtual environment
 - install all required python dependencies
 
+
+In `./bot/main.py`
+
+The value in os.getenv needs to the name you set up in Railway for the discord bot PAT token
+```python
+load_dotenv()
+TOKEN: str = os.getenv("DISCORD_TOKEN") # Update to your Bot token name in Railwayload_dotenv()
+```
 
 # Creating a new command
 
